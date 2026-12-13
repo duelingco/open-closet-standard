@@ -1,0 +1,25 @@
+{
+  "name": "make-ocs",
+  "version": "1.0.1",
+  "description": "Build an Open Closet Standard (OCS) package from a hand-made items.csv, an optional outfits.csv and a folder of photos. Validates before it writes.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "make-ocs": "./make-ocs.mjs"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "fflate": "^0.8.2",
+    "ocs-validate": "file:../../validator"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}
