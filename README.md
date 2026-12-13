@@ -79,6 +79,26 @@ belongs to its `category`), dates, booleans and numeric ranges are well formed, 
 exists in the zip, every outfit `item_id` is an item, and the manifest counts match the files.
 Unknown columns and stray files are warnings, never errors.
 
+## Make a file by hand
+
+No app yet, or a closet that lives in a spreadsheet? [HOW_TO_MAKE_ONE.md](HOW_TO_MAKE_ONE.md) walks
+through it without code: fill in [templates/items.template.csv](templates/items.template.csv) in
+Excel or Google Sheets, put the photos in a folder, and either zip it yourself or let `make-ocs`
+build and check the file:
+
+```sh
+node tools/make-ocs/make-ocs.mjs --items items.csv --outfits outfits.csv --images ./photos --out my-closet.ocs.zip --source-app "hand-made"
+```
+
+## Tools
+
+| Tool | What it does | Where |
+|---|---|---|
+| `ocs-validate` | checks a package and prints every error with its file, line and column; also a library (`validatePackage`, `validateFiles`) | [validator/](validator/), `npx ocs-validate file.ocs.zip` once published |
+| `make-ocs` | builds a package from a hand-made `items.csv`, an optional `outfits.csv` and a folder of photos: fills in missing ids, finds pictures by id or by name, writes `manifest.json`, validates, and refuses to write an invalid zip | [tools/make-ocs/](tools/make-ocs/), `node tools/make-ocs/make-ocs.mjs --help` |
+
+Both run on Node 20 or newer with no build step. Each has its own `npm install` inside its folder.
+
 ## List your app
 
 Open a pull request adding one row to [SUPPORTED_APPS.md](SUPPORTED_APPS.md): the app's name, whether
@@ -94,6 +114,10 @@ schema/                 JSON Schema (draft 2020-12) for one items.csv row, one o
 samples/                minimal, typical and maximal packages, plus their sources under samples/src/
 scripts/make-samples.mjs  rebuilds the samples deterministically
 validator/              the ocs-validate npm package (MIT): CLI, library, vitest tests, broken fixtures
+templates/              items.csv, outfits.csv and manifest.json to fill in by hand (HOW_TO_MAKE_ONE.md)
+tools/make-ocs/         builds and validates a package from a hand-made CSV and a folder of photos
+HOW_TO_MAKE_ONE.md      the guide for making a package without code
+docs/NOTES.md           build notes for the tooling and documents
 SUPPORTED_APPS.md       who reads and writes OCS
 CHANGELOG.md            what changed in each version
 CONTRIBUTING.md         how to propose a change

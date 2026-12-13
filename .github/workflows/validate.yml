@@ -25,5 +25,15 @@ jobs:
           npm ci
           node scripts/make-samples.mjs
           git diff --exit-code -- samples/src
+      - name: Install make-ocs
+        working-directory: tools/make-ocs
+        run: npm ci
+      - name: Run the make-ocs tests
+        working-directory: tools/make-ocs
+        run: npm test
+      - name: Build a package from the templates and validate it
+        run: |
+          node tools/make-ocs/make-ocs.mjs --items templates/items.template.csv --outfits templates/outfits.template.csv --images templates/images --out "$RUNNER_TEMP/templates.ocs.zip" --source-app hand-made
+          node validator/bin/ocs-validate.js "$RUNNER_TEMP/templates.ocs.zip"
       - name: No em dashes anywhere
         run: node scripts/check-no-em-dash.mjs

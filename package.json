@@ -1,6 +1,6 @@
 {
   "name": "open-closet-standard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Open Closet Standard (OCS): the spec, schemas, samples and sample builder. The validator is its own package in validator/.",
   "license": "CC0-1.0",
