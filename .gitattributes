@@ -1,0 +1,8 @@
+# Text files are stored with LF. CSV files are stored byte for byte (the samples use CRLF, as
+# RFC 4180 does, and the sample builder must reproduce them exactly on every platform).
+* text=auto eol=lf
+*.csv -text
+*.zip binary
+*.png binary
+*.jpg binary
+*.webp binary

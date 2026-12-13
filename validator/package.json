@@ -1,0 +1,40 @@
+{
+  "name": "ocs-validate",
+  "version": "1.0.0",
+  "description": "Validator for Open Closet Standard (OCS) packages: a CLI and a library.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/validate.js",
+  "exports": {
+    ".": "./src/validate.js"
+  },
+  "bin": {
+    "ocs-validate": "./bin/ocs-validate.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "validate:samples": "node ./bin/ocs-validate.js ../samples/minimal.ocs.zip ../samples/typical.ocs.zip ../samples/maximal.ocs.zip"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duelingco/open-closet-standard.git",
+    "directory": "validator"
+  },
+  "keywords": ["wardrobe", "closet", "export", "import", "csv", "open-standard"]
+}

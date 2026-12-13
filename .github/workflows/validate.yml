@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the validator
+        working-directory: validator
+        run: npm ci
+      - name: Run the validator tests
+        working-directory: validator
+        run: npm test
+      - name: Validate every sample
+        run: node validator/bin/ocs-validate.js samples/minimal.ocs.zip samples/typical.ocs.zip samples/maximal.ocs.zip
+      - name: Samples are up to date with their sources
+        run: |
+          npm ci
+          node scripts/make-samples.mjs
+          git diff --exit-code -- samples/src
+      - name: No em dashes anywhere
+        run: node scripts/check-no-em-dash.mjs

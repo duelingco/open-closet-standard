@@ -1,0 +1,16 @@
+{
+  "name": "open-closet-standard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open Closet Standard (OCS): the spec, schemas, samples and sample builder. The validator is its own package in validator/.",
+  "license": "CC0-1.0",
+  "type": "module",
+  "scripts": {
+    "samples": "node scripts/make-samples.mjs",
+    "test": "npm --prefix validator test",
+    "validate:samples": "node validator/bin/ocs-validate.js samples/minimal.ocs.zip samples/typical.ocs.zip samples/maximal.ocs.zip"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  }
+}

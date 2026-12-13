@@ -1,0 +1,717 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duelingco/open-closet-standard/schema/item.schema.json",
+  "title": "OCS items.csv row",
+  "description": "One data row of items.csv as strings. An empty string is a missing value. Columns not listed are allowed and ignored.",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "top",
+        "bottom",
+        "dress",
+        "outerwear",
+        "shoes",
+        "bag",
+        "accessory",
+        "swim",
+        "activewear",
+        "underwear",
+        "sleepwear",
+        "suit",
+        "jumpsuit",
+        "other"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "S"
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "product_url": {
+      "type": "string",
+      "pattern": "^$|^https?://"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "source_app": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "color_primary": {
+      "type": "string",
+      "enum": [
+        "",
+        "black",
+        "white",
+        "gray",
+        "navy",
+        "blue",
+        "light_blue",
+        "red",
+        "burgundy",
+        "pink",
+        "orange",
+        "yellow",
+        "green",
+        "olive",
+        "teal",
+        "purple",
+        "brown",
+        "tan",
+        "beige",
+        "cream",
+        "gold",
+        "silver",
+        "multicolor",
+        "other"
+      ]
+    },
+    "color_secondary": {
+      "type": "string",
+      "enum": [
+        "",
+        "black",
+        "white",
+        "gray",
+        "navy",
+        "blue",
+        "light_blue",
+        "red",
+        "burgundy",
+        "pink",
+        "orange",
+        "yellow",
+        "green",
+        "olive",
+        "teal",
+        "purple",
+        "brown",
+        "tan",
+        "beige",
+        "cream",
+        "gold",
+        "silver",
+        "multicolor",
+        "other"
+      ]
+    },
+    "color_hex": {
+      "type": "string",
+      "pattern": "^$|^#[0-9a-fA-F]{6}$"
+    },
+    "pattern": {
+      "type": "string",
+      "enum": [
+        "",
+        "solid",
+        "stripe",
+        "check",
+        "plaid",
+        "floral",
+        "print",
+        "polka_dot",
+        "animal",
+        "colorblock",
+        "abstract",
+        "argyle",
+        "camouflage",
+        "chevron",
+        "geometric",
+        "graphic",
+        "houndstooth",
+        "lace",
+        "marl",
+        "paisley",
+        "sequin",
+        "textured",
+        "tie_dye",
+        "other"
+      ]
+    },
+    "material": {
+      "type": "string",
+      "pattern": "^$|^(cotton|linen|wool|cashmere|silk|polyester|nylon|denim|leather|suede|rayon|viscose|spandex|fleece|down|canvas|rubber|acetate|acrylic|chiffon|corduroy|crochet|cupro|faux_fur|faux_leather|flannel|jersey|jute|lace|merino|microfiber|modal|satin|sequin|shearling|tencel|tweed|velvet|other)(|(cotton|linen|wool|cashmere|silk|polyester|nylon|denim|leather|suede|rayon|viscose|spandex|fleece|down|canvas|rubber|acetate|acrylic|chiffon|corduroy|crochet|cupro|faux_fur|faux_leather|flannel|jersey|jute|lace|merino|microfiber|modal|satin|sequin|shearling|tencel|tweed|velvet|other))*$"
+    },
+    "size": {
+      "type": "string"
+    },
+    "size_system": {
+      "type": "string",
+      "enum": [
+        "",
+        "us",
+        "uk",
+        "eu",
+        "intl",
+        "jp",
+        "numeric",
+        "other"
+      ]
+    },
+    "fit": {
+      "type": "string",
+      "enum": [
+        "",
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized"
+      ]
+    },
+    "season": {
+      "type": "string",
+      "pattern": "^$|^(spring|summer|fall|winter)(|(spring|summer|fall|winter))*$"
+    },
+    "formality": {
+      "type": "string",
+      "pattern": "^$|^[1-5]$"
+    },
+    "occasions": {
+      "type": "string",
+      "pattern": "^$|^(casual|work|formal|athletic|beach|evening|outdoor|travel|lounge)(|(casual|work|formal|athletic|beach|evening|outdoor|travel|lounge))*$"
+    },
+    "warmth": {
+      "type": "string",
+      "pattern": "^$|^[1-5]$"
+    },
+    "waterproof": {
+      "type": "string",
+      "enum": [
+        "",
+        "true",
+        "false"
+      ]
+    },
+    "purchase_date": {
+      "type": "string",
+      "pattern": "^$|d{4}-d{2}-d{2}(Td{2}:d{2}(:d{2}(.d{1,9})?)?(Z|[+-]d{2}:d{2}))?$"
+    },
+    "purchase_price": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9]d*)(.d+)?$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^$|^[A-Z]{3}$"
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "",
+        "new",
+        "good",
+        "worn",
+        "retire"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "",
+        "active",
+        "stored",
+        "lent",
+        "sold",
+        "donated",
+        "lost"
+      ]
+    },
+    "last_worn": {
+      "type": "string",
+      "pattern": "^$|d{4}-d{2}-d{2}(Td{2}:d{2}(:d{2}(.d{1,9})?)?(Z|[+-]d{2}:d{2}))?$"
+    },
+    "wear_count": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9]d*)$"
+    },
+    "image_path": {
+      "type": "string",
+      "pattern": "^$|^images/[^\\]+$"
+    },
+    "image_url": {
+      "type": "string",
+      "pattern": "^$|^https?://"
+    },
+    "image_bg_removed": {
+      "type": "string",
+      "enum": [
+        "",
+        "true",
+        "false"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^$|d{4}-d{2}-d{2}Td{2}:d{2}(:d{2}(.d{1,9})?)?(Z|[+-]d{2}:d{2})$"
+    },
+    "updated_at": {
+      "type": "string",
+      "pattern": "^$|d{4}-d{2}-d{2}Td{2}:d{2}(:d{2}(.d{1,9})?)?(Z|[+-]d{2}:d{2})$"
+    }
+  },
+  "patternProperties": {
+    "_raw$": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "top"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "t_shirt",
+              "shirt",
+              "blouse",
+              "sweater",
+              "sweatshirt",
+              "hoodie",
+              "tank",
+              "polo",
+              "cardigan",
+              "camisole",
+              "bodysuit",
+              "tunic",
+              "vest",
+              "jersey",
+              "strapless",
+              "shrug",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "bottom"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "jeans",
+              "pants",
+              "chinos",
+              "shorts",
+              "skirt",
+              "leggings",
+              "sweatpants",
+              "tights",
+              "overalls",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "dress"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "mini",
+              "midi",
+              "maxi",
+              "shirt_dress",
+              "wrap",
+              "slip",
+              "sundress",
+              "gown",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "outerwear"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "jacket",
+              "coat",
+              "blazer",
+              "trench",
+              "parka",
+              "puffer",
+              "raincoat",
+              "vest",
+              "windbreaker",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "shoes"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "sneakers",
+              "boots",
+              "loafers",
+              "flats",
+              "heels",
+              "sandals",
+              "oxford",
+              "derby",
+              "mules",
+              "clogs",
+              "wedges",
+              "slippers",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "bag"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "tote",
+              "backpack",
+              "crossbody",
+              "shoulder",
+              "clutch",
+              "duffel",
+              "briefcase",
+              "belt_bag",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "accessory"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "hat",
+              "belt",
+              "scarf",
+              "gloves",
+              "sunglasses",
+              "tie",
+              "pocket_square",
+              "socks",
+              "hair_accessory",
+              "watch",
+              "jewelry",
+              "necklace",
+              "bracelet",
+              "earrings",
+              "ring",
+              "brooch",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "swim"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "one_piece",
+              "bikini",
+              "two_piece",
+              "trunks",
+              "board_shorts",
+              "cover_up",
+              "rash_guard",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "activewear"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "sports_bra",
+              "leggings",
+              "shorts",
+              "tank",
+              "jacket",
+              "jersey",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "underwear"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "bra",
+              "briefs",
+              "boxers",
+              "undershirt",
+              "shapewear",
+              "socks",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "sleepwear"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "pajamas",
+              "robe",
+              "nightgown",
+              "loungewear",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "suit"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "two_piece",
+              "three_piece",
+              "tuxedo",
+              "suit_jacket",
+              "suit_pants",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "jumpsuit"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "jumpsuit",
+              "romper",
+              "overalls",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "other"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "",
+              "other"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duelingco/open-closet-standard/schema/manifest.schema.json",
+  "title": "OCS manifest.json",
+  "description": "The manifest of an Open Closet Standard 1.x package.",
+  "type": "object",
+  "required": ["spec_version", "exported_at", "source_app", "item_count", "outfit_count", "image_count"],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+      "description": "MAJOR.MINOR.PATCH; 1.x for this schema."
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,9})?)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "source_app": { "type": "string", "minLength": 1 },
+    "source_app_version": { "type": "string" },
+    "item_count": { "type": "integer", "minimum": 0 },
+    "outfit_count": { "type": "integer", "minimum": 0 },
+    "image_count": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": true
+}

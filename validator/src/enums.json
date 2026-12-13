@@ -1,0 +1,46 @@
+{
+  "spec_version": "1.0.0",
+  "category": [
+    "top", "bottom", "dress", "outerwear", "shoes", "bag", "accessory", "swim",
+    "activewear", "underwear", "sleepwear", "suit", "jumpsuit", "other"
+  ],
+  "subcategory": {
+    "top": ["t_shirt", "shirt", "blouse", "sweater", "sweatshirt", "hoodie", "tank", "polo", "cardigan", "camisole", "bodysuit", "tunic", "vest", "jersey", "strapless", "shrug", "other"],
+    "bottom": ["jeans", "pants", "chinos", "shorts", "skirt", "leggings", "sweatpants", "tights", "overalls", "other"],
+    "dress": ["mini", "midi", "maxi", "shirt_dress", "wrap", "slip", "sundress", "gown", "other"],
+    "outerwear": ["jacket", "coat", "blazer", "trench", "parka", "puffer", "raincoat", "vest", "windbreaker", "other"],
+    "shoes": ["sneakers", "boots", "loafers", "flats", "heels", "sandals", "oxford", "derby", "mules", "clogs", "wedges", "slippers", "other"],
+    "bag": ["tote", "backpack", "crossbody", "shoulder", "clutch", "duffel", "briefcase", "belt_bag", "other"],
+    "accessory": ["hat", "belt", "scarf", "gloves", "sunglasses", "tie", "pocket_square", "socks", "hair_accessory", "watch", "jewelry", "necklace", "bracelet", "earrings", "ring", "brooch", "other"],
+    "swim": ["one_piece", "bikini", "two_piece", "trunks", "board_shorts", "cover_up", "rash_guard", "other"],
+    "activewear": ["sports_bra", "leggings", "shorts", "tank", "jacket", "jersey", "other"],
+    "underwear": ["bra", "briefs", "boxers", "undershirt", "shapewear", "socks", "other"],
+    "sleepwear": ["pajamas", "robe", "nightgown", "loungewear", "other"],
+    "suit": ["two_piece", "three_piece", "tuxedo", "suit_jacket", "suit_pants", "other"],
+    "jumpsuit": ["jumpsuit", "romper", "overalls", "other"],
+    "other": ["other"]
+  },
+  "color": [
+    "black", "white", "gray", "navy", "blue", "light_blue", "red", "burgundy", "pink", "orange",
+    "yellow", "green", "olive", "teal", "purple", "brown", "tan", "beige", "cream", "gold", "silver",
+    "multicolor", "other"
+  ],
+  "pattern": [
+    "solid", "stripe", "check", "plaid", "floral", "print", "polka_dot", "animal", "colorblock",
+    "abstract", "argyle", "camouflage", "chevron", "geometric", "graphic", "houndstooth", "lace",
+    "marl", "paisley", "sequin", "textured", "tie_dye", "other"
+  ],
+  "material": [
+    "cotton", "linen", "wool", "cashmere", "silk", "polyester", "nylon", "denim", "leather", "suede",
+    "rayon", "viscose", "spandex", "fleece", "down", "canvas", "rubber",
+    "acetate", "acrylic", "chiffon", "corduroy", "crochet", "cupro", "faux_fur", "faux_leather",
+    "flannel", "jersey", "jute", "lace", "merino", "microfiber", "modal", "satin", "sequin",
+    "shearling", "tencel", "tweed", "velvet", "other"
+  ],
+  "size_system": ["us", "uk", "eu", "intl", "jp", "numeric", "other"],
+  "fit": ["slim", "regular", "relaxed", "oversized"],
+  "season": ["spring", "summer", "fall", "winter"],
+  "occasions": ["casual", "work", "formal", "athletic", "beach", "evening", "outdoor", "travel", "lounge"],
+  "condition": ["new", "good", "worn", "retire"],
+  "status": ["active", "stored", "lent", "sold", "donated", "lost"]
+}
